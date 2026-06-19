@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // USERS
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      // Allow admin (based on their users/ doc) to create other user docs
+      allow create: if request.auth != null
+                    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Admins may update/delete any user; users may update their own profile
+      allow update, delete: if request.auth != null && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+          || request.auth.uid == userId );
+    }
+
+    // REPORTS
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      // Owner can update; moderators/admins can update/delete any
+      allow update, delete: if request.auth != null && (
+          request.auth.uid == resource.data.userId
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','moderator']
+        );
+      // Comments subcollection
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        allow delete: if request.auth != null && (
+            request.auth.uid == resource.data.userId
+            || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','moderator']
+          );
+      }
+    }
+
+    // NOTIFICATIONS
+    match /notifications/{notifId} {
+      // Admin-only creation (admins queue notifications)
+      allow create: if request.auth != null
+                    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Users can read their own notifications
+      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // CATEGORIES (admins manage categories)
+    match /categories/{catId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Fallback: deny everything else
+    match /{document=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}

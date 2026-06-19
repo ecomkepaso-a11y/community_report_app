@@ -1,0 +1,75 @@
+name: community_report
+description: A community report mobile application
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI Utilities
+  cupertino_icons: ^1.0.6
+  google_fonts: ^8.0.1
+  flutter_svg: ^2.0.9
+  animations: ^2.0.8
+  flutter_native_splash: ^2.3.5
+  flutter_launcher_icons: ^0.14.4
+
+  # State Management
+  provider: ^6.1.1
+
+  # Navigation
+  go_router: ^17.1.0
+
+  # Networking
+  dio: ^5.4.0
+  retrofit: ^4.0.1
+  logger: ^2.0.2+1
+
+  # Local Storage
+  shared_preferences: ^2.2.2
+  hive_flutter: ^1.1.0
+
+  # Image picking & processing
+  image_picker: ^1.0.5
+  image_cropper: ^11.0.0
+  cached_network_image: ^3.3.0
+
+  # Location & Maps
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
+  google_maps_flutter: ^2.5.0
+
+  # Notifications
+  flutter_local_notifications: ^20.1.0
+
+  # Firebase (Backend)
+  firebase_core: ^4.4.0
+  firebase_auth: ^6.1.4
+  cloud_firestore: ^6.1.2
+  firebase_storage: ^13.0.6
+  firebase_messaging: ^16.1.1
+
+  # Utilities
+  intl: ^0.20.2
+  url_launcher: ^6.2.1
+  path_provider: ^2.1.1
+  connectivity_plus: ^7.0.0
+  equatable: ^2.0.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.7
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
